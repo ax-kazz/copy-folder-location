@@ -29,3 +29,7 @@ Thunderbird のフォルダーペインの右クリックメニューに「こ�
 ## 仕組み
 
 アカウントの受信サーバー URI は WebExtension API では取得できません。そのため Experiment API（`api/`）を使い、`MailServices` からサーバー URI を取得しています。
+
+## ライセンス
+
+[MIT](LICENSE)
