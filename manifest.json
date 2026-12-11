@@ -1,0 +1,27 @@
+{
+  "manifest_version": 2,
+  "name": "Copy Folder Location",
+  "version": "1.0.0",
+  "description": "フォルダーペインの右クリックメニューに「このフォルダーの場所をコピー」を追加し、imap://user@host/path 形式でコピーします。",
+  "author": "ax_kazz",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "copy-folder-location@ax-kazz.github.io",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": ["menus", "accountsRead", "clipboardWrite"],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "experiment_apis": {
+    "folderLocation": {
+      "schema": "api/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["folderLocation"]],
+        "script": "api/implementation.js"
+      }
+    }
+  }
+}

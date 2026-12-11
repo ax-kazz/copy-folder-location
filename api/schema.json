@@ -1,0 +1,19 @@
+[
+  {
+    "namespace": "folderLocation",
+    "functions": [
+      {
+        "name": "getServerURI",
+        "type": "function",
+        "async": true,
+        "description": "アカウントの受信サーバー URI（例: imap://user@host）を返す",
+        "parameters": [
+          {
+            "name": "accountId",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  }
+]
