@@ -4,6 +4,10 @@
   "version": "1.0.0",
   "description": "フォルダーペインの右クリックメニューに「このフォルダーの場所をコピー」を追加し、imap://user@host/path 形式でコピーします。",
   "author": "ax_kazz",
+  "icons": {
+    "32": "icon.svg",
+    "64": "icon.svg"
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "copy-folder-location@ax-kazz.github.io",

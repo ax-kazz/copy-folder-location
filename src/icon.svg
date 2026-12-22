@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- フォルダー -->
+  <path d="M3 18 A5 5 0 0 1 8 13 H20 L25 18 H44 A5 5 0 0 1 49 23 V46 A5 5 0 0 1 44 51 H8 A5 5 0 0 1 3 46 Z" fill="#2459b8"/>
+  <rect x="3" y="23" width="46" height="28" rx="5" fill="#2f6fd6"/>
+  <!-- コピーのバッジ -->
+  <circle cx="48" cy="17" r="14" fill="#2a9d5c" stroke="#fff" stroke-width="3"/>
+  <rect x="41" y="9" width="10" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/>
+  <rect x="45" y="13" width="10" height="12" rx="2" fill="#fff" stroke="#2a9d5c" stroke-width="1.2"/>
+</svg>
