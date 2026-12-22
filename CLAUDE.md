@@ -14,15 +14,19 @@ Thunderbird（128 以降）用の WebExtension アドオンです。フォルダ
 
 ## 構成
 
-処理は次の 2 つのファイルに分かれています。
+処理は次の 3 つに分かれていて、`browser.storage.local` の設定（`showPlain`、`showEncoded`、`useSubmenu`。どれも既定は `true`）でつながっています。
 
-1. `src/background.js`：メニューを 2 つ（そのままの形と URI エンコードした形）作る。クリックされたら、選んだフォルダーの `accountId` からサーバー URI を取ってきて、フォルダーの `path` をつなげてコピーする
-2. `src/api/implementation.js`：特権コンテキストで動く Experiment API（スキーマは `src/api/schema.json`）。`MailServices.accounts` からアカウントを引き、`incomingServer.serverURI` を返すだけ
+1. `src/options.js`：設定画面。チェックボックスの状態を `storage.local` に書き込むだけ
+2. `src/background.js`：起動時と `storage.onChanged` のたびに、`menus.removeAll()` してから設定どおりにメニューを作り直す。クリックされたら、選んだフォルダーの `accountId` からサーバー URI を取ってきて、フォルダーの `path` をつなげてコピーする
+3. `src/api/implementation.js`：特権コンテキストで動く Experiment API（スキーマは `src/api/schema.json`）。`MailServices.accounts` からアカウントを引き、`incomingServer.serverURI` を返すだけ
 
 ## 注意すること
 
 - 受信サーバーの URI は WebExtension の API では取れない。Experiment API を使っているのはこのためで、インストール時に「すべての権限」を求める警告が出る
 - 選んだフォルダーは、Thunderbird 128 以降では `info.selectedFolders`、それより前では `info.selectedFolder` に入る。`background.js` は両方を見ている
+- 1 つのアドオンが右クリックメニューの一番上の階層に 2 つ以上の項目を足すと、Thunderbird がアドオン名のサブメニューに自動でまとめる。そのため 2 つとも表示するときは、`useSubmenu` にかかわらず自分でサブメニューを作る。設定画面もこの場合はサブメニューのチェックボックスをオンにして無効にする（保存している `useSubmenu` は書き換えない）
+- メニューが 1 つもなくならないように、設定画面では表示する項目の最後の 1 つのチェックを外せない
+- 設定のキーと既定値（`DEFAULTS`）は `background.js` と `options.js` の両方にある。片方を変えたら、もう片方もそろえる
 - アカウント（ルート）を右クリックしたとき（`path` が空か `/`）は、サーバー URI だけをコピーする
 - URI エンコードした形は、`path` を `/` で区切り、各部分に `encodeURIComponent` をかけてつなぎ直したもの。サーバー URI の部分はエンコードしない
 - メニュー名、Experiment API の名前空間（`folderLocation`）、関数名を変えるときは、`manifest.json`、`schema.json`、`implementation.js`、`background.js` をそろえて直す

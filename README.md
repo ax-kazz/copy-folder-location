@@ -9,9 +9,19 @@ Thunderbird のフォルダーペインの右クリックメニューに「こ�
 | メニュー | コピーされる例 |
 | --- | --- |
 | このフォルダーの場所をコピー | `imap://user@imap.example.com/INBOX/請求書` |
-| このフォルダーの場所をコピー（URIエンコード） | `imap://user@imap.example.com/INBOX/%E8%AB%8B%E6%B1%82%E6%9B%B8` |
+| このフォルダーの場所をコピー（URIエンコード済） | `imap://user@imap.example.com/INBOX/%E8%AB%8B%E6%B1%82%E6%9B%B8` |
 
 アカウント（ルート）を右クリックした場合は、サーバーの URI（`imap://user@imap.example.com`）だけをコピーします。
+
+## 設定
+
+「アドオンとテーマ」→ Copy Folder Location →「設定」で、右クリックメニューに表示する項目を選べます。
+
+- 「このフォルダーの場所をコピー」を表示
+- 「このフォルダーの場所をコピー（URIエンコード済）」を表示
+- 「Copy Folder Location」のサブメニューとして表示
+
+1 つだけ表示するときは、サブメニューにせずに右クリックメニューに直接並べることもできます。2 つとも表示するときは、Thunderbird の仕様で「Copy Folder Location」のサブメニューにまとめて表示します。
 
 ## 動作環境
 
@@ -29,7 +39,7 @@ Thunderbird のフォルダーペインの右クリックメニューに「こ�
 ## 開発
 
 ```text
-src/            アドオン本体（manifest.json ほか）
+src/            アドオン本体（manifest.json、background.js、設定画面の options.html / options.js）
 src/api/        Experiment API（schema.json / implementation.js）
 scripts/build.sh  src/ を dist/*.xpi にまとめる
 ```
