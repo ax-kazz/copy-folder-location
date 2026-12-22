@@ -18,17 +18,24 @@ Thunderbird のフォルダーペインの右クリックメニューに「こ�
 
 ## インストール
 
-1. このリポジトリのファイルを zip にまとめ、拡張子を `.xpi` にします。
-
-   ```bash
-   zip -r copy-folder-location.xpi manifest.json background.js api
-   ```
-
-2. Thunderbird の「アドオンとテーマ」→ 歯車アイコン →「ファイルからアドオンをインストール」で、作った `.xpi` を選びます。
+1. [Releases](../../releases) から最新の `.xpi` をダウンロード
+2. Thunderbird の ☰ →「アドオンとテーマ」→ 歯車 →「ファイルからアドオンをインストール…」
 
 ## 仕組み
 
-アカウントの受信サーバー URI は WebExtension API では取得できません。そのため Experiment API（`api/`）を使い、`MailServices` からサーバー URI を取得しています。
+アカウントの受信サーバー URI は WebExtension API では取得できません。そのため Experiment API（`src/api/`）を使い、`MailServices` からサーバー URI を取得しています。
+
+## 開発
+
+```
+src/            アドオン本体（manifest.json ほか）
+src/api/        Experiment API（schema.json / implementation.js）
+scripts/build.sh  src/ を dist/*.xpi にまとめる
+```
+
+- ビルド：`scripts/build.sh`（VS Code では「タスクの実行」→「Build .xpi」）
+- 動作確認：Thunderbird の「アドオンのデバッグ」（`about:debugging`）→「一時的なアドオンを読み込む」で `src/manifest.json` を選ぶ
+- リリース：`src/manifest.json` の `version` を上げ、同じ番号のタグ（例 `v1.0.1`）を push すると、GitHub Actions が `.xpi` を Release に添付する
 
 ## ライセンス
 

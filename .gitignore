@@ -1,2 +1,4 @@
-.DS_Store
+dist/
 *.xpi
+.DS_Store
+Thumbs.db
