@@ -27,7 +27,7 @@ Thunderbird のフォルダーペインの右クリックメニューに「こ�
 
 ## 開発
 
-```
+```text
 src/            アドオン本体（manifest.json ほか）
 src/api/        Experiment API（schema.json / implementation.js）
 scripts/build.sh  src/ を dist/*.xpi にまとめる
