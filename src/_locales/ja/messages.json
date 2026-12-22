@@ -1,0 +1,24 @@
+{
+  "extensionDescription": {
+    "message": "フォルダーペインの右クリックメニューに「このフォルダーの場所をコピー」を追加し、imap://user@host/path 形式でコピーします。"
+  },
+  "menuParent": { "message": "Copy Folder Location" },
+  "menuCopy": { "message": "このフォルダーの場所をコピー" },
+  "menuCopyEncoded": {
+    "message": "このフォルダーの場所をコピー（URIエンコード済）"
+  },
+  "optionsTitle": { "message": "右クリックメニュー" },
+  "optionsDescription": {
+    "message": "フォルダーペインの右クリックメニューに表示する項目を選びます。"
+  },
+  "optionShowPlain": { "message": "「このフォルダーの場所をコピー」を表示" },
+  "optionShowEncoded": {
+    "message": "「このフォルダーの場所をコピー（URIエンコード済）」を表示"
+  },
+  "optionUseSubmenu": {
+    "message": "「Copy Folder Location」のサブメニューとして表示"
+  },
+  "optionSubmenuNote": {
+    "message": "2 つとも表示するときは、Thunderbird の仕様でサブメニューにまとめて表示します。"
+  }
+}

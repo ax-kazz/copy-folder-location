@@ -2,7 +2,8 @@
   "manifest_version": 2,
   "name": "Copy Folder Location",
   "version": "1.1.0",
-  "description": "フォルダーペインの右クリックメニューに「このフォルダーの場所をコピー」を追加し、imap://user@host/path 形式でコピーします。",
+  "description": "__MSG_extensionDescription__",
+  "default_locale": "en",
   "author": "ax_kazz",
   "icons": {
     "32": "icon.svg",

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html>
 <head>
   <meta charset="utf-8">
   <style>
@@ -11,12 +11,12 @@
   </style>
 </head>
 <body>
-  <h1>右クリックメニュー</h1>
-  <p>フォルダーペインの右クリックメニューに表示する項目を選びます。</p>
-  <label><input type="checkbox" id="showPlain"> 「このフォルダーの場所をコピー」を表示</label>
-  <label><input type="checkbox" id="showEncoded"> 「このフォルダーの場所をコピー（URIエンコード済）」を表示</label>
-  <label><input type="checkbox" id="useSubmenu"> 「Copy Folder Location」のサブメニューとして表示</label>
-  <p class="note" id="submenuNote" hidden>2 つとも表示するときは、Thunderbird の仕様でサブメニューにまとめて表示します。</p>
+  <h1 data-i18n="optionsTitle"></h1>
+  <p data-i18n="optionsDescription"></p>
+  <label><input type="checkbox" id="showPlain"> <span data-i18n="optionShowPlain"></span></label>
+  <label><input type="checkbox" id="showEncoded"> <span data-i18n="optionShowEncoded"></span></label>
+  <label><input type="checkbox" id="useSubmenu"> <span data-i18n="optionUseSubmenu"></span></label>
+  <p class="note" id="submenuNote" hidden data-i18n="optionSubmenuNote"></p>
   <script src="options.js"></script>
 </body>
 </html>

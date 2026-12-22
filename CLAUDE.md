@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Thunderbird（128 以降）用の WebExtension アドオンです。フォルダーペインの右クリックメニューに「このフォルダーの場所をコピー」を追加し、フォルダーの場所を `imap://user@host/path` の形でクリップボードにコピーします。コメントや UI の文言、README は日本語で書いています。
+Thunderbird（128 以降）用の WebExtension アドオンです。フォルダーペインの右クリックメニューに「このフォルダーの場所をコピー」を追加し、フォルダーの場所を `imap://user@host/path` の形でクリップボードにコピーします。コメントと README は日本語で書いています。UI の文言は英語と日本語に対応しています（下の「多言語対応」）。
 
 ## コマンド
 
@@ -30,3 +30,10 @@ Thunderbird（128 以降）用の WebExtension アドオンです。フォルダ
 - アカウント（ルート）を右クリックしたとき（`path` が空か `/`）は、サーバー URI だけをコピーする
 - URI エンコードした形は、`path` を `/` で区切り、各部分に `encodeURIComponent` をかけてつなぎ直したもの。サーバー URI の部分はエンコードしない
 - メニュー名、Experiment API の名前空間（`folderLocation`）、関数名を変えるときは、`manifest.json`、`schema.json`、`implementation.js`、`background.js` をそろえて直す
+
+## 多言語対応
+
+- UI の文言は `src/_locales/en/messages.json` と `src/_locales/ja/messages.json` に書く。Thunderbird の表示言語に合うものが使われ、どちらでもないときは `default_locale` の英語になる。文言を足すときは両方のファイルにキーを足す
+- `manifest.json` の説明は `__MSG_extensionDescription__` で参照する
+- JS では `browser.i18n.getMessage("キー")` で取り出す
+- 設定画面の HTML は自動では置き換わらないので、要素に `data-i18n="キー"` を付けておき、`options.js` の冒頭で文言を流し込む

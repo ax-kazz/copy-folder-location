@@ -1,0 +1,22 @@
+{
+  "extensionDescription": {
+    "message": "Adds “Copy Folder Location” to the folder pane context menu and copies the folder location as imap://user@host/path."
+  },
+  "menuParent": { "message": "Copy Folder Location" },
+  "menuCopy": { "message": "Copy Folder Location" },
+  "menuCopyEncoded": { "message": "Copy Folder Location (URI-encoded)" },
+  "optionsTitle": { "message": "Context menu" },
+  "optionsDescription": {
+    "message": "Choose the items to show in the folder pane context menu."
+  },
+  "optionShowPlain": { "message": "Show “Copy Folder Location”" },
+  "optionShowEncoded": {
+    "message": "Show “Copy Folder Location (URI-encoded)”"
+  },
+  "optionUseSubmenu": {
+    "message": "Show in the “Copy Folder Location” submenu"
+  },
+  "optionSubmenuNote": {
+    "message": "When both items are shown, Thunderbird always groups them in a submenu."
+  }
+}

@@ -20,13 +20,13 @@ async function buildMenus() {
   const settings = await browser.storage.local.get(DEFAULTS);
   const items = [];
   if (settings.showPlain) {
-    items.push({ id: MENU_ID, title: "このフォルダーの場所をコピー" });
+    items.push({ id: MENU_ID, title: browser.i18n.getMessage("menuCopy") });
   }
   // 内部 URI そのもの（日本語やスペースをエスケープした形）が必要なとき用
   if (settings.showEncoded) {
     items.push({
       id: MENU_ID_ENCODED,
-      title: "このフォルダーの場所をコピー（URIエンコード済）",
+      title: browser.i18n.getMessage("menuCopyEncoded"),
     });
   }
 
@@ -41,7 +41,7 @@ async function buildMenus() {
     parentId = MENU_ID_PARENT;
     await createMenu({
       id: parentId,
-      title: "Copy Folder Location",
+      title: browser.i18n.getMessage("menuParent"),
       contexts: ["folder_pane"],
     });
   }
