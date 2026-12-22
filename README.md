@@ -4,6 +4,8 @@
 Thunderbird のフォルダーペインの右クリックメニューに「このフォルダーの場所をコピー」を追加するアドオンです。
 フォルダーの場所を `imap://user@host/path` 形式でクリップボードにコピーします。
 
+Adds "Copy folder location" to the folder pane context menu in Thunderbird, and copies the folder location to the clipboard as `imap://user@host/path`.
+
 ## メニュー
 
 | メニュー | コピーされる例 |
